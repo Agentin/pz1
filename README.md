@@ -3,26 +3,43 @@
 ### Структура:
 ```
 tech-ip-sem2/
-  services/
+services/
     auth/
-      cmd/auth/main.go
-      internal/
-        http/...
-        service/...
-      Dockerfile (опционально на этом ПЗ)
+        cmd/
+            auth/
+                main.go
+        internal/
+            http/
+                handlers/
+                    login.go
+                    verify.go
+                routes.go
+            service/
+                auth.go
+        Dockerfile (опционально)
     tasks/
-      cmd/tasks/main.go
-      internal/
-        http/...
-        service/...
-        client/authclient/...
-  shared/
+        cmd/
+            tasks/
+                main.go
+        internal/
+            http/
+                handlers/
+                    tasks.go
+                    middleware/
+                        auth.go
+                routes.go
+            service/
+                tasks.go
+        client/
+            authclient/
+                client.go
+shared/
     middleware/
-      requestid.go
-      logging.go
+        requestid.go
+        logging.go
     httpx/
-      client.go
-  docs/
+        client.go
+docs/
     pz17_api.md
 ```
 ### 1. Описание границ сервисов
@@ -30,7 +47,7 @@ Auth service — отвечает за аутентификацию и выда�
 Tasks service — управляет задачами (CRUD) в оперативной памяти. Не хранит информацию о пользователях, а перед выполнением каждой операции обращается к Auth service для проверки токена. Таким образом, Tasks полностью делегирует авторизацию внешнему сервису.
 Границы чётко разделены: Auth занимается только вопросами безопасности, Tasks — только бизнес-логикой работы с задачами.
 ### 2. Схема взаимодействия
-![Схема](images/xz.png)
+![Схема](image/shema.png)
 ### 3. Список эндпоинтов
 *Auth service (порт 8081)*
 |Метод|	Путь|	Описание|
@@ -47,4 +64,4 @@ Tasks service — управляет задачами (CRUD) в оператив
 |PATCH|	/v1/tasks/{id}|	Частичное обновление задачи|
 |DELETE|	/v1/tasks/{id}|	Удаление задачи|
 ### 4. Скрин/лог с request-id, подтверждающий прокидывание
-![здесь должен быть рисунок, честно](images/a1.png)
+![здесь должен быть рисунок, честно](image/a1.png)
